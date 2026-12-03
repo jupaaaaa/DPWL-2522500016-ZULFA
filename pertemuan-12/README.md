@@ -242,4 +242,3 @@ Setelah semua perbaikan, halaman diuji ulang dan berjalan normal.
 **Kesimpulan Pengujian:**
 
 Semua tampilan dan proses berjalan sesuai modul. Sempat ada error sintaks karena kurung penutup yang kurang di beberapa berkas, dan semuanya sudah diperbaiki.
-
