@@ -59,3 +59,7 @@ $route['admin/pembayaran/pelunasan/(:any)'] = 'Pembayaran_controller/pelunasanDe
 $route['admin/serah-terima'] = 'SerahTerima_controller/index';
 $route['admin/serah-terima/detail/(:any)'] = 'SerahTerima_controller/detail/$1';
 $route['admin/serah-terima/proses/(:any)'] = 'SerahTerima_controller/proses/$1';
+// Route P12 - Penyelesaian dan Pengembalian Kendaraan 
+$route['admin/pengembalian'] = 'Pengembalian_controller/index';
+$route['admin/pengembalian/detail/(:any)'] = 'Pengembalian_controller/detail/$1'; 
+$route['admin/pengembalian/proses/(:any)'] = 'Pengembalian_controller/proses/$1'; 
