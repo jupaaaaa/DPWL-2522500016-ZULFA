@@ -211,3 +211,4 @@ private function redirectDenganPesan(
   header('Location: ' . site_url($uri)); 
   exit; 
 } 
+}
