@@ -53,4 +53,35 @@ proses; sedangkan View menyajikan informasi dan formulir pengembalian.
  
 Analisis ini menjadi dasar implementasi pada Bagian C sampai dengan F. Pencatatan denda dan riwayat 
 transaksi tidak termasuk ruang lingkup implementasi P12.
-
+## C. Implementasi Model Pengembalian 
+ 
+### File yang Diimplementasikan 
+ 
+`application/models/Pengembalian_model.php` 
+ 
+Model Pengembalian bertanggung jawab untuk mengambil data transaksi yang memenuhi persyaratan 
+pengembalian, mengambil detail transaksi, membuat kode pengembalian, memvalidasi persyaratan 
+pengembalian, serta menyimpan data pengembalian dan memperbarui status transaksi maupun kendaraan. 
+ 
+### Method Model 
+ 
+| Method | Tanggung Jawab | 
+|---|---| 
+| `__construct()` | Menginisialisasi koneksi basis data MySQLi. | 
+| `getDaftarPengembalian()` | Mengambil daftar transaksi yang memenuhi persyaratan pengembalian. | 
+| `getDetailPengembalian()` | Mengambil detail transaksi, penyewa, pembayaran pelunasan, dan 
+kendaraan. | 
+| `getDaftarKendaraan()` | Mengambil daftar kendaraan berdasarkan transaksi. | 
+| `buatKodePengembalian()` | Membuat kode pengembalian dengan format `RET/YYYYMMDD/NN`. | 
+| `prosesPengembalian()` | Memvalidasi dan memproses pengembalian, menyimpan data, serta memperbarui 
+status transaksi dan kendaraan. | 
+ 
+### Implementasi Basis Data 
+ - Pengambilan dan pengolahan data menggunakan prepared statement MySQLi. - Relasi data transaksi, penyewa, pembayaran, dan kendaraan diambil melalui kueri lintas tabel. - Proses penyimpanan menggunakan transaksi basis data (`begin_transaction()`, `commit()`, dan 
+`rollback()`) untuk menjaga konsistensi perubahan data. 
+ 
+### Status Implementasi dan Pemeriksaan 
+ - [x] Model Pengembalian telah diimplementasikan. - [x] Pemeriksaan sintaks PHP telah dilakukan. - [ ] Pengujian fungsional seluruh skenario pengembalian. - [ ] Pemeriksaan konsistensi data pada tabel `t_kembali`, `t_sewa`, dan `t_mobil`. 
+ 
+**Catatan:** Pengujian fungsional dan pemeriksaan konsistensi data secara menyeluruh dilakukan pada 
+tahap F.7 setelah seluruh komponen aplikasi terintegrasi. 
