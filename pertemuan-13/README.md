@@ -216,3 +216,18 @@ Navigasi administrasi dan tombol yang tidak diperlukan disembunyikan ketika doku
  - Tombol Cetak Bukti Denda menjalankan fasilitas cetak peramban. 
  - Tata letak cetak menggunakan ukuran A4 potret. 
  - Elemen navigasi tidak ikut tercetak. 
+ ### F.4. Membuat View Riwayat Transaksi Penyewa 
+Membuat file `application/views/penyewa/riwayat_transaksi.php` untuk menampilkan riwayat transaksi 
+penyewa. Informasi yang ditampilkan meliputi status transaksi, rincian kendaraan, pembayaran, 
+pengembalian, dan denda keterlambatan. 
+View menggunakan template penyewa yang terdiri atas `header.php`, `navbar.php`, dan `footer.php`. 
+Data transaksi diterima melalui variabel `$riwayat` yang dikirimkan oleh `Penyewa_controller` 
+berdasarkan hasil pengolahan `Transaksi_model`. 
+Rincian pembayaran, pengembalian, dan denda ditampilkan menggunakan komponen Bootstrap Collapse. 
+Informasi internal pengembalian (`ket_blk`) tidak ditampilkan kepada penyewa. 
+**Verifikasi:** 
+- View dapat diakses melalui route `penyewa/riwayat-transaksi`. 
+- Daftar transaksi dan rincian datanya ditampilkan sesuai hasil query.
+- Kondisi tanpa transaksi menampilkan pesan yang sesuai.
+- Seluruh status transaksi dapat ditampilkan.
+- Informasi khusus admin tidak ditampilkan pada halaman penyewa. 
