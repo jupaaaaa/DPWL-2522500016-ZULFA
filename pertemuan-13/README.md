@@ -137,3 +137,19 @@ Route denda diarahkan ke `Denda_controller`, sedangkan route riwayat transaksi d
  - Seluruh route P13 mengarah ke Controller dan method yang sesuai. 
  - Tidak terdapat duplikasi pemetaan URL. 
  - Pengujian akses URL dilakukan setelah integrasi Controller dan View selesai. 
+ ### E.2. Mengintegrasikan Menu Denda pada Sidebar Admin 
+ 
+Berkas `application/views/templates/sidebar.php` dimodifikasi dengan menambahkan menu **Denda 
+Keterlambatan** pada navigasi admin. 
+ 
+Menu ditempatkan setelah menu **Pengembalian Kendaraan** dan diarahkan ke URL `admin/denda` melalui 
+fungsi `site_url()`. 
+ 
+Ikon `fa-money` digunakan untuk menandai menu denda. Fungsi `htmlspecialchars()` diterapkan pada URL 
+untuk mengamankan nilai atribut HTML. 
+ 
+**Verifikasi:** 
+- Menu Denda Keterlambatan tampil pada sidebar admin.
+- Menu mengarah ke halaman `admin/denda`. 
+- Menu-menu dari pertemuan sebelumnya tetap tersedia.
+- Tampilan dan navigasi sidebar tidak mengalami perubahan yang tidak diperlukan. 
