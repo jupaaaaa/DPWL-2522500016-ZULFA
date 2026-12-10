@@ -78,6 +78,11 @@ search"></i>
 <i class="fa fa-undo"></i> <span>Pengembalian Kendaraan</span> 
 </a> 
 </li> 
+<li> 
+  <a href="<?= htmlspecialchars(site_url('admin/denda'), ENT_QUOTES, 'UTF-8') ?>"> 
+    <i class="fa fa-money"></i> <span>Denda Keterlambatan</span> 
+  </a> 
+</li> 
     </ul>
     <!-- /.sidebar-menu -->
   </section>

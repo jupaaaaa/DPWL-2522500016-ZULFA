@@ -255,11 +255,6 @@ alic">
                         <li>
                             <a href="#" data-toggle="control-sidebar"><i class="fa fa-gears"></i></a>
                         </li>
-                        <li> 
-  <a href="<?= htmlspecialchars(site_url('admin/denda'), ENT_QUOTES, 'UTF-8') ?>"> 
-    <i class="fa fa-money"></i> <span>Denda Keterlambatan</span> 
-  </a> 
-</li>
                     </ul>
                 </div>
             </nav>
