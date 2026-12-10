@@ -59,3 +59,19 @@ pengembalian, dan denda apabila tersedia.
 Implementasi direncanakan menggunakan pemisahan tanggung jawab MVC. Model mengelola pengambilan,
 validasi, perhitungan, dan penyimpanan data; Controller menangani permintaan, pengendalian akses,
 serta alur proses; sedangkan View menyajikan informasi denda dan riwayat transaksi.
+### C.2. Implementasi Model Riwayat Transaksi
+Model Riwayat Transaksi diimplementasikan pada `application/models/Transaksi_model.php` melalui
+penambahan method `getRiwayatTransaksi()` menggunakan PHP dan MySQLi.
+Method ini digunakan untuk mengambil seluruh riwayat transaksi berdasarkan identitas penyewa
+(`user_plg`), meliputi:
+- Data utama transaksi dari tabel `t_sewa`.
+- Rincian kendaraan dari tabel `t_pilih` dan `t_mobil`.
+- Riwayat pembayaran dari tabel `t_bayar`.
+- Data pengembalian dari tabel `t_kembali` yang dihubungkan melalui `kode_bayar`.
+- Data denda dari tabel `t_denda` yang ditelusuri melalui relasi pengembalian dan pembayaran.
+Pengambilan data dilakukan menggunakan prepared statement. Setiap kelompok data disusun berdasarkan
+`kode_sewa` agar kendaraan, pembayaran, pengembalian, dan denda dapat ditampilkan sesuai transaksi
+masing-masing.
+Total denda dihitung berdasarkan perkalian `telat_jam` dengan `tarif_per_jam` tanpa menambahkan
+kolom total denda pada tabel `t_denda`. Data riwayat diurutkan berdasarkan tanggal mulai transaksi
+secara menurun sehingga transaksi terbaru ditampilkan lebih dahulu.
