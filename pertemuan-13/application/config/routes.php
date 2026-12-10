@@ -63,3 +63,9 @@ $route['admin/serah-terima/proses/(:any)'] = 'SerahTerima_controller/proses/$1';
 $route['admin/pengembalian'] = 'Pengembalian_controller/index';
 $route['admin/pengembalian/detail/(:any)'] = 'Pengembalian_controller/detail/$1'; 
 $route['admin/pengembalian/proses/(:any)'] = 'Pengembalian_controller/proses/$1'; 
+// Route P13 - Denda/Biaya Keterlambatan 
+$route['admin/denda'] = 'Denda_controller/index'; 
+$route['admin/denda/detail/(:any)'] = 'Denda_controller/detail/$1'; 
+$route['admin/denda/proses/(:any)'] = 'Denda_controller/proses/$1'; 
+$route['admin/denda/cetak/(:any)'] = 'Denda_controller/cetak/$1'; 
+$route['penyewa/riwayat-transaksi'] = 'Penyewa_controller/riwayatTransaksi';

@@ -114,3 +114,26 @@ transaksi.
  
 **Verifikasi:** 
  - Pastikan method `riwayatTransaksi()` berada di dalam class `Penyewa_controller`. - Pastikan pemanggilan `getRiwayatTransaksi()` sesuai dengan method pada `Transaksi_model`. - Pastikan view `penyewa/riwayat_transaksi` tersedia. - Pastikan route `penyewa/riwayat-transaksi` mengarah ke `Penyewa_controller/riwayatTransaksi`.
+ ### E.1. Menambahkan Route Denda dan Riwayat Transaksi 
+ 
+Berkas `application/config/routes.php` dimodifikasi dengan menambahkan lima route P13 tanpa 
+menghapus route dari pertemuan sebelumnya. 
+ 
+Route yang ditambahkan: 
+ 
+| URL                         | Tujuan                    | 
+| --------------------------- | ------------------------- | 
+| `admin/denda`               | Daftar denda              | 
+| `admin/denda/detail/(:any)` | Detail denda              | 
+| `admin/denda/proses/(:any)` | Proses pencatatan denda   | 
+| `admin/denda/cetak/(:any)`  | Pencetakan bukti denda    | 
+| `penyewa/riwayat-transaksi` | Riwayat transaksi penyewa | 
+ 
+Route denda diarahkan ke `Denda_controller`, sedangkan route riwayat transaksi diarahkan ke method 
+`riwayatTransaksi()` pada `Penyewa_controller`. 
+ 
+**Verifikasi:** 
+ - Route P2–P12 tetap dipertahankan. 
+ - Seluruh route P13 mengarah ke Controller dan method yang sesuai. 
+ - Tidak terdapat duplikasi pemetaan URL. 
+ - Pengujian akses URL dilakukan setelah integrasi Controller dan View selesai. 
