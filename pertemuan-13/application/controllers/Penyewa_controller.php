@@ -440,3 +440,13 @@ public function riwayatTransaksi(): void
     exit('Riwayat transaksi belum dapat ditampilkan. Silakan coba kembali.'); 
   } 
 }
+
+    /**
+     * Jumlah kendaraan pada keranjang aktif, untuk badge di navbar.
+     */
+    private function jumlahKeranjangAktif(): int
+    {
+        $userPlg = trim((string) ($_SESSION['penyewa_user_plg'] ?? ''));
+        return $userPlg === '' ? 0 : $this->transaksiModel->getJumlahMobilKeranjang($userPlg);
+    }
+}

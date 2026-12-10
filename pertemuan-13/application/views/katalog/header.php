@@ -5,8 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<link rel="apple-touch-icon" href="<?= htmlspecialchars(base_url('assets/zay/'), ENT_QUOTES, 'UTF-
-8') ?>/img/apple-icon.png">
+<link rel="apple-touch-icon" href="<?= htmlspecialchars(base_url('assets/zay/'), ENT_QUOTES, 'UTF-8') ?>/img/apple-icon.png">
 
 <link rel="shortcut icon" type="image/x-icon" href="<?= htmlspecialchars(base_url('assets/zay/'),
 ENT_QUOTES, 'UTF-8') ?>/img/favicon.ico">

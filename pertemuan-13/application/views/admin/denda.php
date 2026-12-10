@@ -91,7 +91,8 @@ $formatDurasi = static function ($detik): string {
                     <td><?= $e($item['kode_bayar'] ?? '') ?></td> 
                     <td><?= (int) ($item['jumlah_kendaraan'] ?? 0) ?> kendaraan</td> 
                     <td><a class="btn btn-primary btn-xs" href="<?= $e($urlDetail) ?>"><i class="fa fa-search"></i> Detail / Proses</a></td>   
-        php endforeach; ?> 
+                  </tr> 
+                <?php endforeach; ?> 
               <?php endif; ?> 
             </tbody> 
           </table> 
@@ -142,6 +143,7 @@ $formatDurasi = static function ($detik): string {
                     <td><?= (int) ($item['telat_jam'] ?? 0) ?></td> 
                     <td>Rp<?= number_format((int) ($item['tarif_per_jam'] ?? 0), 0, ',', '.') ?></td>
                        <td><strong>Rp<?= number_format((int) ($item['total_denda'] ?? 0), 0, ',', '.') ?></strong></td>
+                    <td><span class="label label-success"><?= $e($item['status_sewa'] ?? '') ?></span></td>
   <td><a class="btn btn-default btn-xs" target="_blank" rel="noopener" href="<?= $e($urlCetak) ?>"><i class="fa fa-print"></i> Cetak Bukti Denda</a></td>  
              </tr> 
                 <?php endforeach; ?> 

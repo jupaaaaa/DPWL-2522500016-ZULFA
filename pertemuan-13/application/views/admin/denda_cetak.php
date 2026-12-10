@@ -70,6 +70,7 @@ $totalDenda = (int) ($detail['telat_jam'] ?? 0)
   .bukti-denda h2, 
   .bukti-denda h3 { 
     margin-top: 0; 
+  }
  
  
   .bukti-denda .identitas { 

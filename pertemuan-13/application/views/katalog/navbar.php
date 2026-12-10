@@ -95,6 +95,11 @@ between" id="templatemo_main_nav">
               </a>
             </li>
             <li class="nav-item">
+              <a class="nav-link" href="<?= $e(site_url('penyewa/riwayat-transaksi')) ?>">
+                Riwayat
+              </a>
+            </li>
+            <li class="nav-item">
               <form
                 action="<?= $e(site_url('auth/logout-penyewa')) ?>"
                 method="post"

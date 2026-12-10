@@ -137,8 +137,9 @@ $tarifInput = $_POST['tarif_per_jam'] ?? null;
 if (
 !is_string($telatJamInput) ||
 !preg_match('/^\d+$/', trim($telatJamInput))
-) {
-   throw new InvalidArgumentException(
+) 
+{
+  throw new InvalidArgumentException(
 'Jumlah jam keterlambatan harus berupa bilangan bulat.'
 );
 }
@@ -201,23 +202,20 @@ http_response_code(405);
 header('Allow: ' . $metodeDiizinkan);
 exit('Method Not Allowed');
 }
-} 
- 
-  /** 
-   * Menyimpan flash message dan menerapkan PRG. 
-   */ 
-  private function redirectDenganPesan( 
-    string $uri, 
-    string $jenis, 
-    string $pesan 
-  ): never { 
-    $_SESSION['flash_denda'] = [ 
-      'type' => $jenis, 
-      'message' => $pesan 
-    ]; 
- 
-    header('Location: ' . site_url($uri)); 
-    exit; 
-  } 
-} 
- 
+}
+/**
+* Menyimpan flash message dan menerapkan PRG.
+*/
+private function redirectDenganPesan(
+string $uri,
+string $jenis,
+string $pesan
+): never {
+$_SESSION['flash_denda'] = [
+'type' => $jenis,
+'message' => $pesan
+];
+header('Location: ' . site_url($uri));
+exit;
+}
+}
