@@ -40,3 +40,22 @@ Hasil pemeriksaan:
 - Temuan: [isi jika terdapat kendala].
 - Perbaikan: [isi jika dilakukan].
 
+## B. Analisis Persyaratan Denda dan Riwayat Transaksi
+P13 mengembangkan fitur pencatatan denda keterlambatan dan riwayat transaksi penyewa. Denda dapat
+dicatat apabila transaksi berstatus `lunas`, pembayaran pelunasan berstatus `valid`, pengembalian
+berstatus `terlambat`, dan data pengembalian belum memiliki pencatatan denda.
+Penentuan kelayakan denda mengikuti status pengembalian yang ditetapkan admin. Selisih waktu antara
+waktu seharusnya dan waktu aktual pengembalian digunakan sebagai informasi pendukung. Total denda
+dihitung berdasarkan jumlah jam keterlambatan dikalikan tarif per jam, dengan tarif awal Rp50.000.
+Pengelolaan denda menggunakan tabel `t_sewa`, `t_bayar`, `t_kembali`, dan `t_denda`. Informasi
+kendaraan dan penyewa diperoleh melalui tabel `t_pilih`, `t_mobil`, dan `t_penyewa`. Relasi denda
+dengan pengembalian menggunakan `kode_kembali`.
+Setelah pencatatan denda berhasil, status transaksi berubah menjadi `selesai` dan seluruh kendaraan
+dalam transaksi berubah menjadi `tersedia`. Penyimpanan data denda dan perubahan status dilakukan
+secara konsisten menggunakan transaksi basis data.
+Riwayat transaksi mengambil seluruh transaksi berdasarkan `user_plg` penyewa yang sedang login.
+Informasi yang disajikan meliputi status transaksi, kendaraan, pembayaran, proses operasional,
+pengembalian, dan denda apabila tersedia.
+Implementasi direncanakan menggunakan pemisahan tanggung jawab MVC. Model mengelola pengambilan,
+validasi, perhitungan, dan penyimpanan data; Controller menangani permintaan, pengendalian akses,
+serta alur proses; sedangkan View menyajikan informasi denda dan riwayat transaksi.
