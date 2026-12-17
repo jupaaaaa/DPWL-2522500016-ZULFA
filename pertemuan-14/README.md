@@ -63,3 +63,33 @@ konsisten dengan data sumber.
  - Temuan atau keputusan khusus: [isi jika ada]. - Hal yang perlu diperhatikan saat implementasi: [isi jika ada]. 
  
 **Status Analisis:** [Selesai / Perlu Perbaikan] 
+## C. Implementasi Model Dasbor Analitik dan Laporan Transaksi 
+ 
+### C.1. Implementasi Model Dasbor 
+ 
+Model Dasbor diimplementasikan pada `application/models/Dasbor_model.php` menggunakan PHP dan MySQLi 
+prepared statement. 
+ 
+Model ini menyediakan method untuk: 
+ - `getRingkasan()` mengambil enam indikator dasbor berdasarkan periode dan kriteria pada kueri. - `getTransaksiPerStatus()` menghitung transaksi berdasarkan status penyewaan. - `getTransaksiPerPeriode()` mengelompokkan transaksi berdasarkan bulan tanggal mulai sewa. - `getPembayaranPerPeriode()` mengelompokkan pembayaran valid berdasarkan bulan waktu pembayaran. - `getLaporanTransaksi()` mengambil laporan transaksi beserta jumlah kendaraan, total pembayaran 
+valid, dan total denda. 
+ 
+Method `ambilSatuBaris()` dan `ambilSemuaBaris()` digunakan untuk menjalankan prepared statement dan 
+mengembalikan hasil kueri dalam bentuk array. 
+Pengolahan data menggunakan subquery dan fungsi agregasi. Pada laporan transaksi, agregasi 
+kendaraan, pembayaran, dan denda dilakukan secara terpisah agar relasi one-to-many tidak 
+menggandakan nilai agregat per transaksi. 
+ 
+Periode transaksi, kendaraan, transaksi selesai, dan denda mengikuti `t_sewa.tgl_mulai`. Periode 
+pembayaran mengikuti `t_bayar.tgl_wkt_byr` dengan status pembayaran `valid`. 
+### D.1. Pengembangan Controller Admin 
+ 
+Controller Dasbor dikembangkan pada `application/controllers/Admin.php` dengan mengintegrasikan 
+`Dasbor_model.php`. 
+ 
+Pengembangan meliputi: 
+ - Penerapan autentikasi admin melalui `require_admin_login()`. - Penentuan periode bawaan dari awal bulan sampai tanggal hari ini. - Pengambilan parameter `tanggal_mulai` dan `tanggal_selesai`. - Validasi format dan validitas tanggal serta urutan periode. - Pemanggilan method Model untuk mengambil ringkasan indikator, transaksi berdasarkan status dan 
+periode, serta pembayaran berdasarkan periode. - Pengiriman data dan pesan kesalahan ke View `admin/index`. - Pembatasan metode permintaan menggunakan method `wajibMetode()`. 
+ 
+Validasi tanggal dilakukan melalui method `validasiTanggal()` dengan format `YYYY-MM-DD` dan zona 
+waktu `Asia/Jakarta`. 
