@@ -1,198 +1,131 @@
-# pertemuan-14
-# P14 - Dasbor Analitik dan Laporan Transaksi Berbasis MVC 
-## A. Validasi Baseline P13 
-| Komponen                    
-| Hasil Pemeriksaan | Status | 
-| --------------------------- | ----------------- | ------ | 
-| Sumber artefak P13          
-| ...               
-| ...    
-| Workspace dan konfigurasi   | ...               
-| 
-| ...    
-| Struktur aplikasi dan MVC   | ...               
-| 
-| ...    
-| Koneksi basis data          
-| ...               
-| 
-| ...    
-| Tabel dan relasi basis data | ...               
-| 
-| ...    
-| Fitur P1–P13                
-| ...               
-| 
-| ...    
-| 
-**Temuan dan perbaikan:** - ... 
-**Status Baseline P13:** [Siap Digunakan] 
-**Catatan:** ... 
-## B. Analisis Kebutuhan Dasbor Analitik dan Laporan Transaksi 
-### B.1. Kebutuhan Dasbor 
-Dasbor menyajikan enam indikator utama: 
-1. Total transaksi penyewaan. 
-2. Total kendaraan yang disewa. 
-3. Total pembayaran terverifikasi. 
-4. Total nominal pembayaran terverifikasi. 
-5. Total transaksi selesai. 
-6. Total denda tercatat. 
-Visualisasi menggunakan **Doughnut Chart** untuk menampilkan jumlah transaksi berdasarkan status. 
+# P14 - Dasbor Analitik dan Laporan Transaksi Berbasis MVC
+
+## A. Validasi Baseline P13
+
+| Komponen | Hasil Pemeriksaan | Status |
+| --- | --- | --- |
+| Sumber artefak P13 | Artefak proyek `dpwl-2522500016` tersedia. | Sesuai |
+| Workspace dan konfigurasi | `base_url` memakai folder `dpwl-2522500016`. | Sesuai |
+| Struktur aplikasi dan MVC | Model, View, dan Controller terpisah. Tidak ada error sintaks PHP. | Sesuai |
+| Koneksi basis data | Memakai MySQLi ke database `db_dpwl_nama123`. | Sesuai |
+| Tabel dan relasi basis data | Memakai t_sewa, t_pilih, t_mobil, t_penyewa, t_bayar, t_kembali, dan t_denda. | Sesuai |
+| Fitur P1–P13 | Berjalan tanpa error (uji mandiri). | Sesuai |
+
+**Temuan dan perbaikan:**
+- Route `admin/penyewa` mengarah ke method `index` yang tidak ada. Route ini tidak dipakai menu, jadi tidak menghambat.
+
+**Status Baseline P13:** Siap Digunakan
+
+**Catatan:** Aplikasi dipakai sebagai dasar pengembangan P14.
+
+## B. Analisis Kebutuhan Dasbor Analitik dan Laporan Transaksi
+
+### B.1. Kebutuhan Dasbor
+Dasbor menampilkan enam indikator:
+1. Total transaksi penyewaan.
+2. Total kendaraan yang disewa.
+3. Total pembayaran terverifikasi.
+4. Total nominal pembayaran terverifikasi.
+5. Total transaksi selesai.
+6. Total denda tercatat.
+
+Grafik **Doughnut** menampilkan jumlah transaksi per status.
+
 ### B.2. Kebutuhan Pengolahan Data
-Pengolahan data menggunakan tabel transaksi, penyewa, kendaraan, pembayaran, pengembalian, dan denda 
-sesuai relasi basis data aplikasi. 
- 
-Dasar periode disesuaikan dengan jenis informasi: 
- - Transaksi dan kendaraan: `t_sewa.tgl_mulai`. - Transaksi selesai dan denda: `t_kembali.tgl_wkt_blk`. - Pembayaran: `t_bayar.tgl_wkt_byr`. 
- 
-Pengolahan menggunakan JOIN, prepared statement, dan fungsi agregasi dengan memperhatikan 
-kemungkinan penggandaan hasil akibat relasi antartabel. 
- 
-### B.3. Kebutuhan Laporan 
- 
-Laporan menyajikan informasi transaksi, penyewa, kendaraan, status transaksi, pembayaran, dan denda 
-sesuai ketersediaan data. 
- 
-Penyaringan dilakukan berdasarkan periode yang dipilih. Hasil rincian dan rekapitulasi harus 
-konsisten dengan data sumber. 
- 
-### B.4. Pembagian Tanggung Jawab MVC 
- - **Model:** mengambil dan mengolah data dasbor serta laporan. - **Controller:** mengendalikan akses, memvalidasi parameter, dan menyiapkan data untuk View. - **View:** menyajikan indikator, grafik donat, filter periode, dan laporan transaksi. 
- 
-### B.5. Catatan Analisis 
- - Temuan atau keputusan khusus: [isi jika ada]. - Hal yang perlu diperhatikan saat implementasi: [isi jika ada]. 
- 
-**Status Analisis:** [Selesai / Perlu Perbaikan] 
-## C. Implementasi Model Dasbor Analitik dan Laporan Transaksi 
- 
-### C.1. Implementasi Model Dasbor 
- 
-Model Dasbor diimplementasikan pada `application/models/Dasbor_model.php` menggunakan PHP dan MySQLi 
-prepared statement. 
- 
-Model ini menyediakan method untuk: 
- - `getRingkasan()` mengambil enam indikator dasbor berdasarkan periode dan kriteria pada kueri. - `getTransaksiPerStatus()` menghitung transaksi berdasarkan status penyewaan. - `getTransaksiPerPeriode()` mengelompokkan transaksi berdasarkan bulan tanggal mulai sewa. - `getPembayaranPerPeriode()` mengelompokkan pembayaran valid berdasarkan bulan waktu pembayaran. - `getLaporanTransaksi()` mengambil laporan transaksi beserta jumlah kendaraan, total pembayaran 
-valid, dan total denda. 
- 
-Method `ambilSatuBaris()` dan `ambilSemuaBaris()` digunakan untuk menjalankan prepared statement dan 
-mengembalikan hasil kueri dalam bentuk array. 
-Pengolahan data menggunakan subquery dan fungsi agregasi. Pada laporan transaksi, agregasi 
-kendaraan, pembayaran, dan denda dilakukan secara terpisah agar relasi one-to-many tidak 
-menggandakan nilai agregat per transaksi. 
- 
-Periode transaksi, kendaraan, transaksi selesai, dan denda mengikuti `t_sewa.tgl_mulai`. Periode 
-pembayaran mengikuti `t_bayar.tgl_wkt_byr` dengan status pembayaran `valid`. 
-### D.1. Pengembangan Controller Admin 
- 
-Controller Dasbor dikembangkan pada `application/controllers/Admin.php` dengan mengintegrasikan 
-`Dasbor_model.php`. 
- 
-Pengembangan meliputi: 
- - Penerapan autentikasi admin melalui `require_admin_login()`. - Penentuan periode bawaan dari awal bulan sampai tanggal hari ini. - Pengambilan parameter `tanggal_mulai` dan `tanggal_selesai`. - Validasi format dan validitas tanggal serta urutan periode. - Pemanggilan method Model untuk mengambil ringkasan indikator, transaksi berdasarkan status dan 
-periode, serta pembayaran berdasarkan periode. - Pengiriman data dan pesan kesalahan ke View `admin/index`. - Pembatasan metode permintaan menggunakan method `wajibMetode()`. 
- 
-Validasi tanggal dilakukan melalui method `validasiTanggal()` dengan format `YYYY-MM-DD` dan zona 
-waktu `Asia/Jakarta`. 
-### D.2. Implementasi Controller Laporan Transaksi
-Controller Laporan dibuat pada `application/controllers/Laporan_controller.php` untuk menangani
-halaman laporan transaksi.
-Implementasi meliputi:
-- Integrasi dengan `Dasbor_model.php`.
-- Penerapan autentikasi admin melalui `require_admin_login()`.
-- Pembatasan permintaan menggunakan metode HTTP `GET`.
-- Penentuan periode bawaan dari awal bulan sampai tanggal hari ini.
-- Pengambilan dan validasi parameter `tanggal_mulai` dan `tanggal_selesai`.
-- Pemanggilan method `getLaporanTransaksi()` untuk mengambil data laporan.
-- Penghitungan rekapitulasi pembayaran dan denda dari baris laporan yang sama.
-- Pengiriman data laporan, filter, rekapitulasi, dan pesan kesalahan ke View `admin/laporan_sewa`.
-- Penanganan kesalahan pengambilan data dari Model.
-Validasi periode memastikan tanggal menggunakan format `YYYY-MM-DD`, merupakan tanggal kalender yang
-valid, dan tanggal mulai tidak melebihi tanggal selesai.
-### D.1. Pengembangan Controller Admin 
- 
-Controller Dasbor dikembangkan pada `application/controllers/Admin.php` dengan mengintegrasikan 
-`Dasbor_model.php`. 
- 
-Pengembangan meliputi: 
- - Penerapan autentikasi admin melalui `require_admin_login()`. - Penentuan periode bawaan dari awal bulan sampai tanggal hari ini. - Pengambilan parameter `tanggal_mulai` dan `tanggal_selesai`. - Validasi format dan validitas tanggal serta urutan periode. - Pemanggilan method Model untuk mengambil ringkasan indikator, transaksi berdasarkan status dan 
-periode, serta pembayaran berdasarkan periode. - Pengiriman data dan pesan kesalahan ke View `admin/index`. - Pembatasan metode permintaan menggunakan method `wajibMetode()`. 
- 
-Validasi tanggal dilakukan melalui method `validasiTanggal()` dengan format `YYYY-MM-DD` dan zona 
-waktu `Asia/Jakarta`.
-### D.2. Implementasi Controller Laporan Transaksi 
- 
-Controller Laporan dibuat pada `application/controllers/Laporan_controller.php` untuk menangani 
-halaman laporan transaksi. 
- 
-Implementasi meliputi: 
- - Integrasi dengan `Dasbor_model.php`. - Penerapan autentikasi admin melalui `require_admin_login()`. - Pembatasan permintaan menggunakan metode HTTP `GET`. - Penentuan periode bawaan dari awal bulan sampai tanggal hari ini. - Pengambilan dan validasi parameter `tanggal_mulai` dan `tanggal_selesai`. - Pemanggilan method `getLaporanTransaksi()` untuk mengambil data laporan. - Penghitungan rekapitulasi pembayaran dan denda dari baris laporan yang sama. - Pengiriman data laporan, filter, rekapitulasi, dan pesan kesalahan ke View `admin/laporan_sewa`. - Penanganan kesalahan pengambilan data dari Model. 
- 
-Validasi periode memastikan tanggal menggunakan format `YYYY-MM-DD`, merupakan tanggal kalender yang 
-valid, dan tanggal mulai tidak melebihi tanggal selesai. 
-### E.2. Penambahan Menu Laporan Transaksi 
- 
-Navigasi admin dikembangkan pada `application/views/templates/sidebar.php`. 
- 
-Perubahan meliputi: 
- - Mengubah label Dashboard menjadi Dasbor Analitik. - Menambahkan menu Laporan dengan submenu Laporan Sewa. - Menghubungkan submenu dengan route `admin/laporan/sewa`. - Menampilkan penanda aktif pada menu sesuai route yang sedang dibuka. - Mempertahankan menu administrasi yang telah tersedia pada P1–P13. 
- 
-Navigasi menggunakan struktur menu AdminLTE 2.4.18 dan URL yang dibentuk melalui `site_url()`.
-### E.3. Pemeriksaan Route dan Navigasi 
- 
-Pemeriksaan dilakukan untuk memastikan route laporan telah diarahkan ke Controller yang sesuai dan 
-navigasi P14 telah terintegrasi dengan struktur menu aplikasi. 
- 
-Aspek pemeriksaan meliputi: 
- 
-1. Route `admin/laporan/sewa` diarahkan ke `Laporan_controller/sewa`. 
-2. Pemanggilan URL laporan mencapai proses pada method `sewa()`. 
-3. Menu Laporan memiliki tautan menuju route `admin/laporan/sewa`. 
-4. Menu Dasbor Analitik memiliki tautan menuju route dashboard. 
-5. Route dan menu administrasi P1–P13 tetap dipertahankan. 
-6. Pengendalian akses admin tetap mengikuti mekanisme autentikasi aplikasi. 
- 
-Pada tahap ini, pesan View tidak ditemukan dapat diterima apabila menunjukkan bahwa Controller telah 
-mencapai proses pemanggilan View laporan. Kondisi tersebut belum menunjukkan bahwa halaman laporan 
-berhasil ditampilkan. Pengujian tampilan dilanjutkan setelah View dibuat pada tahap F. 
- 
-Catat hasil pemeriksaan aktual berikut: 
- 
-| No. | Aspek Pemeriksaan                   | Hasil Aktual | Status | 
-| --- | ----------------------------------- | ------------ | ------ | 
-| 1   | Pemetaan route laporan              | ...          | ...    | 
-| 2   | Pemanggilan method `sewa()`         | ...          | ...    | 
-| 3   | Tautan menu Laporan                 | ...          | ...    | 
-| 4   | Tautan menu Dasbor Analitik         | ...          | ...    | 
-| 5   | Keberlanjutan route dan menu P1–P13 | ...          | ...    | 
-| 6   | Pengendalian akses admin            | ...          | ...    | 
- 
-**Catatan temuan dan perbaikan:** 
- - ... 
- 
-**Status Pemeriksaan E.3:** [Sesuai / Perlu Perbaikan] 
-### F.1. Pengembangan View Dasbor Admin 
- 
-View dasbor admin dikembangkan pada `application/views/admin/index.php`. 
- 
-Hasil implementasi meliputi: 
- 
-1. Enam indikator utama dasbor. 
-2. Filter periode berdasarkan tanggal mulai dan tanggal selesai. 
-3. Informasi periode yang dipilih. 
-4. Satu grafik Doughnut berdasarkan status transaksi. 
-5. Keterangan status dan jumlah transaksi. 
-6. Integrasi Chart.js menggunakan aset lokal AdminLTE 2.4.18. 
-7. Penanganan kondisi data kosong. 
- 
-**Catatan temuan dan perbaikan:** 
- - ... 
- **Status Implementasi:** [Selesai / Perlu Perbaikan]
- ### E.2. Penambahan Menu Laporan Transaksi
-Navigasi admin dikembangkan pada `application/views/templates/sidebar.php`.
-Perubahan meliputi:
-- Mengubah label Dashboard menjadi Dasbor Analitik.
-- Menambahkan menu Laporan dengan submenu Laporan Sewa.
-- Menghubungkan submenu dengan route `admin/laporan/sewa`.
-- Menampilkan penanda aktif pada menu sesuai route yang sedang dibuka.
-- Mempertahankan menu administrasi yang telah tersedia pada P1–P13.
-Navigasi menggunakan struktur menu AdminLTE 2.4.18 dan URL yang dibentuk melalui `site_url()`.
+Data diambil dari tabel transaksi, penyewa, kendaraan, pembayaran, pengembalian, dan denda.
+
+Dasar periode pada kode:
+- Transaksi, kendaraan, transaksi selesai, dan denda: `t_sewa.tgl_mulai`.
+- Pembayaran: `t_bayar.tgl_wkt_byr`.
+
+Pengolahan memakai JOIN, prepared statement, fungsi agregasi, dan subquery agar data tidak terhitung dua kali.
+
+### B.3. Kebutuhan Laporan
+Laporan menampilkan transaksi, penyewa, jumlah kendaraan, status, pembayaran valid, dan denda sesuai periode.
+
+### B.4. Pembagian Tanggung Jawab MVC
+- **Model:** mengambil dan mengolah data.
+- **Controller:** mengatur akses, memeriksa tanggal, dan menyiapkan data.
+- **View:** menampilkan indikator, grafik, filter, dan laporan.
+
+### B.5. Catatan Analisis
+- Temuan: teks modul menyebut transaksi selesai dan denda memakai `t_kembali.tgl_wkt_blk`, tetapi kode modul memakai `t_sewa.tgl_mulai`. Aplikasi mengikuti kode modul.
+- Perhatian: relasi satu ke banyak bisa membuat hasil JOIN berulang.
+
+**Status Analisis:** Selesai
+
+## C. Implementasi Model
+
+### C.1. Implementasi Model Dasbor
+File baru `application/models/Dasbor_model.php` berisi:
+- `getRingkasan()`: enam indikator dasbor.
+- `getTransaksiPerStatus()`: jumlah transaksi per status.
+- `getTransaksiPerPeriode()`: jumlah transaksi per bulan.
+- `getPembayaranPerPeriode()`: pembayaran valid per bulan.
+- `getLaporanTransaksi()`: data laporan sewa.
+
+## D. Implementasi Controller
+
+### D.1. Pengembangan Controller Admin
+`application/controllers/Admin.php` memakai `Dasbor_model`, mewajibkan login admin, hanya menerima GET, memeriksa tanggal, dan mengirim data ke view `admin/index`. Periode awal adalah tanggal 1 bulan ini sampai hari ini.
+
+### D.2. Controller Laporan Transaksi
+File baru `application/controllers/Laporan_controller.php` dengan method `sewa()`. Method ini memeriksa login dan tanggal, mengambil laporan, serta menghitung total pembayaran dan denda.
+
+## E. Route dan Navigasi
+
+### E.1. Route Laporan
+Ditambahkan route `admin/laporan/sewa` ke `Laporan_controller/sewa`.
+
+### E.2. Menu Laporan
+Pada `sidebar.php`, menu Dashboard menjadi Dasbor Analitik dan ditambahkan menu Laporan > Laporan Sewa. Menu lama tetap ada.
+
+### E.3. Pemeriksaan Route dan Navigasi
+
+| No. | Aspek Pemeriksaan | Hasil Aktual | Status |
+| --- | --- | --- | --- |
+| 1 | Pemetaan route laporan | Route mengarah ke Laporan_controller/sewa | Sesuai |
+| 2 | Pemanggilan method sewa() | Halaman laporan terbuka | Sesuai |
+| 3 | Tautan menu Laporan | Menuju admin/laporan/sewa | Sesuai |
+| 4 | Tautan menu Dasbor Analitik | Menuju admin | Sesuai |
+| 5 | Route dan menu P1–P13 | Tetap tersedia | Sesuai |
+| 6 | Pengendalian akses admin | Memakai require_admin_login() | Sesuai |
+
+**Catatan temuan dan perbaikan:** Tidak ada.
+
+**Status Pemeriksaan E.3:** Sesuai
+
+## F. Implementasi View
+
+### F.1. View Dasbor Admin
+`application/views/admin/index.php` berisi enam indikator, filter periode, grafik Doughnut beserta keterangannya, dan pesan jika data kosong. Grafik memakai Chart.js lokal dari AdminLTE 2.4.18.
+
+**Catatan temuan dan perbaikan:** Tidak ada.
+
+**Status Implementasi:** Selesai
+
+### F.2. View Laporan Sewa
+File baru `application/views/admin/laporan_sewa.php` berisi filter periode, total pembayaran valid, total denda, tabel transaksi, dan pesan jika data kosong.
+
+**Catatan temuan dan perbaikan:** Tidak ada.
+
+**Status Implementasi:** Selesai
+
+### F.3. Pengujian View Dasbor dan Laporan Sewa
+
+| No. | Skenario | Hasil Aktual | Status |
+| --- | --- | --- | --- |
+| 1 | Menampilkan dasbor analitik | Tampil tanpa error | Sesuai |
+| 2 | Filter periode dasbor | Data mengikuti periode | Sesuai |
+| 3 | Grafik transaksi per status | Grafik tampil | Sesuai |
+| 4 | Halaman Laporan Sewa | Tampil tanpa error | Sesuai |
+| 5 | Filter periode laporan | Data mengikuti periode | Sesuai |
+| 6 | Ringkasan pembayaran dan denda | Tampil sesuai periode | Sesuai |
+| 7 | Tabel laporan transaksi | Tampil | Sesuai |
+| 8 | Regresi menu dan fitur P1–P13 | Tetap berjalan | Sesuai |
+
+Catatan pengujian:
+- Tanggal pengujian: 17 Desember 2026
+- Data uji: [isi periode dan data yang dipakai]
+- Temuan: Tidak ada error.
+- Perbaikan: Tidak ada.
