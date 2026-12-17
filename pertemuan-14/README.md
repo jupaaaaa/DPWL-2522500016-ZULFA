@@ -4,7 +4,7 @@
 
 | Komponen | Hasil Pemeriksaan | Status |
 | --- | --- | --- |
-| Sumber artefak P13 | Artefak proyek `DPWL-2522500016-ZULFA` tersedia. | Sesuai |
+| Sumber artefak P13 | Artefak proyek `dpwl-2522500016` tersedia. | Sesuai |
 | Workspace dan konfigurasi | `base_url` memakai folder `dpwl-2522500016`. | Sesuai |
 | Struktur aplikasi dan MVC | Model, View, dan Controller terpisah. Tidak ada error sintaks PHP. | Sesuai |
 | Koneksi basis data | Memakai MySQLi ke database `db_dpwl_nama123`. | Sesuai |
