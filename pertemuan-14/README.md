@@ -118,4 +118,14 @@ Pengembangan meliputi:
 periode, serta pembayaran berdasarkan periode. - Pengiriman data dan pesan kesalahan ke View `admin/index`. - Pembatasan metode permintaan menggunakan method `wajibMetode()`. 
  
 Validasi tanggal dilakukan melalui method `validasiTanggal()` dengan format `YYYY-MM-DD` dan zona 
-waktu `Asia/Jakarta`. 
+waktu `Asia/Jakarta`.
+### D.2. Implementasi Controller Laporan Transaksi 
+ 
+Controller Laporan dibuat pada `application/controllers/Laporan_controller.php` untuk menangani 
+halaman laporan transaksi. 
+ 
+Implementasi meliputi: 
+ - Integrasi dengan `Dasbor_model.php`. - Penerapan autentikasi admin melalui `require_admin_login()`. - Pembatasan permintaan menggunakan metode HTTP `GET`. - Penentuan periode bawaan dari awal bulan sampai tanggal hari ini. - Pengambilan dan validasi parameter `tanggal_mulai` dan `tanggal_selesai`. - Pemanggilan method `getLaporanTransaksi()` untuk mengambil data laporan. - Penghitungan rekapitulasi pembayaran dan denda dari baris laporan yang sama. - Pengiriman data laporan, filter, rekapitulasi, dan pesan kesalahan ke View `admin/laporan_sewa`. - Penanganan kesalahan pengambilan data dari Model. 
+ 
+Validasi periode memastikan tanggal menggunakan format `YYYY-MM-DD`, merupakan tanggal kalender yang 
+valid, dan tanggal mulai tidak melebihi tanggal selesai. 
