@@ -4,7 +4,7 @@
 
 | Komponen | Hasil Pemeriksaan | Status |
 | --- | --- | --- |
-| Sumber artefak P13 | Artefak proyek `dpwl-2522500016` tersedia. | Sesuai |
+| Sumber artefak P13 | Artefak proyek `DPWL-2522500016-ZULFA` tersedia. | Sesuai |
 | Workspace dan konfigurasi | `base_url` memakai folder `dpwl-2522500016`. | Sesuai |
 | Struktur aplikasi dan MVC | Model, View, dan Controller terpisah. Tidak ada error sintaks PHP. | Sesuai |
 | Koneksi basis data | Memakai MySQLi ke database `db_dpwl_nama123`. | Sesuai |
@@ -126,6 +126,6 @@ File baru `application/views/admin/laporan_sewa.php` berisi filter periode, tota
 
 Catatan pengujian:
 - Tanggal pengujian: 17 Desember 2026
-- Data uji: [isi periode dan data yang dipakai]
+- Data uji: Periode 2026-12-01 s.d. 2026-12-17, berisi 3 transaksi sewa (1 selesai, 2 aktif) dengan total 3 kendaraan, total pembayaran valid Rp 1.090.000, dan total denda Rp 0.
 - Temuan: Tidak ada error.
 - Perbaikan: Tidak ada.
