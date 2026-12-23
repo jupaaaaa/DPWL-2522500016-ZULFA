@@ -33,8 +33,20 @@ $e = static fn($value): string => htmlspecialchars((string) $value, ENT_QUOTES, 
                         </div>
                         <div class="col-md-4">
                             <div class="form-group"><label>&nbsp;</label>
-                                <div><button type="submit" class="btn btn-primary"><i class="fa fa-search"></i> Terapkan Filter</button> <a href="<?= $e(site_url('admin/laporan/sewa')) ?>" class="btn btn-default">Periode Bulan Ini</a></div>
-                            </div>
+                               <div> 
+  <button type="submit" class="btn btn-primary"> 
+    <i class="fa fa-search"></i> Terapkan Filter 
+  </button> 
+  <a href="<?= $e(site_url('admin/laporan/sewa')) ?>" class="btn btn-default"> 
+    Periode Bulan Ini 
+  </a> 
+  <?php if (!$errors): ?> 
+    <a href="<?= $e(site_url('admin/laporan/sewa/cetak') . '?' . http_build_query($filter)) ?>" 
+      target="_blank" rel="noopener" class="btn btn-success"> 
+      <i class="fa fa-print"></i> Cetak Laporan 
+    </a> 
+  <?php endif; ?> 
+</div> 
                         </div>
                     </div>
                 </div>
